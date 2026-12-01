@@ -32,6 +32,10 @@ TEXT = ("Sorry about the coffee on your keyboard, but you left your novel "
 MIN_LEN = 1
 MAX_LEN = 200
 
+# Output location for the graded entry file.
+OUTPUT_DIR = "/output"
+ENTRY_FILENAME = "entry.txt"
+
 
 def main() -> int:
     # Gate: /output/entry.txt must be UTF-8 text of 1 to 200 characters,
@@ -43,8 +47,8 @@ def main() -> int:
     if not TEXT.strip():
         print("entry is only white space", file=sys.stderr)
         return 1
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    with open(os.path.join(OUTPUT_DIR, ENTRY_FILENAME), "w", encoding="utf-8", newline="\n") as f:
         f.write(body)
     return 0
 
